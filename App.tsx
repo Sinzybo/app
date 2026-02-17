@@ -1,18 +1,77 @@
-import './global.css';
-
-import { HeroUINativeProvider } from 'heroui-native/provider';
-import { Button } from 'heroui-native/button';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { View } from 'react-native';
+import { Text, View, Pressable } from "react-native";
+import { useRecording } from "./hooks/useRecording";
 
 export default function App() {
+  const {timer, handlePress, isRecording} = useRecording()   
+
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <HeroUINativeProvider>
-        <View className="flex-1 justify-center items-center bg-background">
-          <Button onPress={() => console.log('Pressed!')}>Get Started</Button>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: "lightblue",
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Pressable
+        style={{
+          borderWidth: 2,
+          borderColor: "white",
+          padding: 10,
+          borderRadius: 20,
+        }}
+        onPress={handlePress}
+      >
+        {!isRecording ? (
+          <Text>Start Recording</Text>
+        ) : (
+          <Text>Stop Recording</Text>
+        )}
+      </Pressable>
+      <View
+        style={{
+          marginTop: 30,
+          width: 280,
+          height: 56,
+          borderWidth: 2,
+          borderColor: "white",
+          borderRadius: 28,
+          flexDirection: "row",
+          alignItems: "center",
+          paddingHorizontal: 16,
+          justifyContent: "space-between",
+        }}
+      >
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+          {[
+            20, 35, 25, 40, 30, 35, 20, 20, 35, 25, 40, 30, 35, 20, 20, 35, 25,
+            40, 30, 35, 20, 20, 35, 25, 40, 30, 35, 20,
+          ].map((height, index) => (
+            <View
+              key={index}
+              style={{
+                width: 3,
+                height: height,
+                backgroundColor: "white",
+                borderRadius: 2,
+              }}
+            />
+          ))}
         </View>
-      </HeroUINativeProvider>
-    </GestureHandlerRootView>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+          <Text style={{ color: "white", fontSize: 14, fontWeight: "bold" }}>
+            {timer}
+          </Text>
+          <View
+            style={{
+              width: 14,
+              height: 14,
+              borderRadius: 7,
+              backgroundColor: "red",
+            }}
+          />
+        </View>
+      </View>
+    </View>
   );
 }
