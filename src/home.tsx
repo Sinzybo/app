@@ -1,8 +1,12 @@
 import { Text, View, Pressable } from "react-native";
 import { useRecording } from "./hooks/useRecording";
+import { useQuery } from "convex/react";
+import { api } from "../convex/_generated/api";
 
-export default function App() {
-  const {timer, handlePress, isRecording} = useRecording()   
+export function Home() {
+  const todos = useQuery(api.todos.list);
+
+  const { timer, handlePress, isRecording } = useRecording();
 
   return (
     <View
@@ -72,6 +76,28 @@ export default function App() {
           />
         </View>
       </View>
+      {todos && todos.length > 0 && (
+        <View style={{ marginTop: 30, width: 280, gap: 8 }}>
+          {todos.map((todo) => (
+            <View
+              key={todo._id}
+              style={{
+                backgroundColor: "white",
+                borderRadius: 12,
+                padding: 12,
+                opacity: todo.completed ? 0.5 : 1,
+              }}
+            >
+              <Text style={{ fontWeight: "bold", fontSize: 15 }}>
+                {todo.title}
+              </Text>
+              <Text style={{ fontSize: 13, color: "#555", marginTop: 2 }}>
+                {todo.description}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
     </View>
   );
 }

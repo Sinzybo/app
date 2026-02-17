@@ -9,8 +9,6 @@ export function useRecording() {
   const recordingRef = useRef<null | Recording>(null);
   const intervalRef = useRef<any>(null);
   async function handlePress() {
-    const apiKey = process.env.EXPO_PUBLIC_GEMINI_API_KEY;
-
     console.log(await Audio.requestPermissionsAsync());
 
     if (!isRecording) {
@@ -18,7 +16,7 @@ export function useRecording() {
         allowsRecordingIOS: true,
         playsInSilentModeIOS: true,
       });
-      const id: any = setInterval(async () => {
+      const id = setInterval(async () => {
         setTimer((prev) => prev + 1);
       }, 1000);
       const recording = new Audio.Recording();
@@ -44,15 +42,16 @@ export function useRecording() {
         });
         console.log("base64 length:", base64.length);
 
-        const response = await fetch(
-          `http://192.168.0.104:3000/transcribe`, 
-        {method: 'POST', body: JSON.stringify({
-          audio:  base64,
-          mimeType: "audio/m4a" 
-        })});
+        const response = await fetch(`http://192.168.0.104:3000/transcribe`, {
+          method: "POST",
+          body: JSON.stringify({
+            audio: base64,
+            mimeType: "audio/m4a",
+          }),
+        });
 
         const result = await response.json();
-        console.log(result)
+        console.log(result);
         console.log(JSON.stringify(result, null, 2));
       } catch (error) {
         console.log("error:", error);
@@ -61,5 +60,5 @@ export function useRecording() {
       setIsRecording(false);
     }
   }
-  return {isRecording, timer, handlePress}
+  return { isRecording, timer, handlePress };
 }
